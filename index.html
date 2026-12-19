@@ -64,8 +64,8 @@
       <div class="copy">
         <p class="kicker">01 <span class="diamond"></span> Materials · 1.23–1.24</p>
         <h2>Same pour, <em>different finish</em></h2>
-        <p>Try Pearl Lotion on a pour you’ve already baked. Select the source, open <b>Material</b> and pick <b>Choose material</b>. Find Pearl Lotion in <b>Browse Materials</b>, then adjust <b>Pearl sheen</b> to see the highlights change.</p>
-        <p>Use <b>Match liquid</b> to follow the liquid preset. Visco keeps a finish you’ve chosen or edited when you switch liquids.</p>
+        <p>Try a new finish on a pour you’ve already baked. Select the source, open <b>Material</b> and click <b>Browse Materials</b>. Pick <b>Pearl lotion</b>, then adjust <b>Pearl sheen</b> to see the highlights change.</p>
+        <p><b>Match liquid</b> follows the liquid preset. <b>Choose material</b> keeps the finish when you switch liquids. Visco also preserves finishes you’ve edited.</p>
         <p class="note">All 101 materials work in Cycles and EEVEE. Both use the same controls, though light and shadows can differ. Open <b>Fine-tune</b> for details like milk scattering and foam pore size.</p>
       </div>
       <figure class="shot">
@@ -93,7 +93,7 @@
         <p class="kicker">03 <span class="diamond"></span> Auto Resolution · 1.22</p>
         <h2>How fine can <em>you go?</em></h2>
         <p>Smaller particles give you finer detail, but a wide splash can fill the grid quickly. Pick your quality level, then choose <b>Grid → Auto Resolution</b>. Visco tests up to ten sizes without writing a bake.</p>
-        <p>A suggestion must leave at least 20% free in both the grid and particle budgets during the test. Only <b>Apply</b> changes Final particle size.</p>
+        <p>A suggestion must leave at least 20% free in both the grid and particle budgets during the test. To accept a different size, click <b>Set Final particle size to … mm</b>.</p>
         <p class="note">For a quick estimate at your current settings, use <b>Check Fit</b>. Surface building and rendering need additional resources.</p>
       </div>
       <figure class="data">
@@ -131,9 +131,9 @@
         <h2>Compare <em>two takes</em></h2>
         <p>Status and the bake folder sit at the top of the sidebar. <b>Live</b> and <b>Bake</b> share one quality selector. You can switch bake formats and set motion blur in the same panel.</p>
         <ol>
-          <li>Save your first bake with <b>Keep as Take</b> and add a note.</li>
+          <li>Save your first bake with <b>Keep as Take…</b> and add a note.</li>
           <li>Adjust <b>Randomness</b> or open <b>Fine-tune</b> for Wander, Surge and Breakup. Bake again.</li>
-          <li>Select the earlier take to read its note, then choose <b>Load Take</b> to switch back.</li>
+          <li>Select the earlier take to read its note, then choose <b>Load Take…</b> to switch back.</li>
         </ol>
         <p class="note">Your Visco keyframes stay in place unless you choose to replace them.</p>
       </div>
@@ -170,7 +170,7 @@
   </main>
   <footer>Visco for Blender · 1.18.0 → 1.24.0 <a href="#top">Back to top ↑</a></footer>
   <dialog aria-labelledby="image-title">
-    <div><h3 id="image-title"></h3><button type="button" class="zoom">Actual size</button><button type="button" class="close" aria-label="Close image">×</button></div>
+    <div><h3 id="image-title"></h3><button type="button" class="zoom" hidden>Actual size</button><button type="button" class="close" aria-label="Close image" autofocus>×</button></div>
     <div class="canvas"><img alt=""></div>
   </dialog>
 </body>
