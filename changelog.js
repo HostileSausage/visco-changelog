@@ -18,6 +18,7 @@ const dialog = document.querySelector('dialog');
 if (dialog.showModal) {
   const canvas = dialog.querySelector('.canvas');
   const image = canvas.querySelector('img');
+  const unavailable = dialog.querySelector('.unavailable');
   const zoom = dialog.querySelector('.zoom');
   const close = dialog.querySelector('.close');
   function setZoom(full) {
@@ -31,6 +32,9 @@ if (dialog.showModal) {
       event.preventDefault();
       dialog.querySelector('h3').textContent = link.nextElementSibling.textContent;
       zoom.hidden = true;
+      unavailable.hidden = true;
+      unavailable.querySelector('a').href = link.href;
+      canvas.hidden = false;
       image.removeAttribute('src');
       image.src = link.href;
       image.alt = link.querySelector('img').alt;
@@ -44,6 +48,11 @@ if (dialog.showModal) {
     zoom.hidden = fits;
   };
   image.addEventListener('load', updateZoom);
+  image.addEventListener('error', () => {
+    zoom.hidden = true;
+    canvas.hidden = true;
+    unavailable.hidden = false;
+  });
   window.addEventListener('resize', updateZoom);
   zoom.addEventListener('click', () => setZoom(!canvas.classList.contains('full')));
   close.addEventListener('click', () => dialog.close());

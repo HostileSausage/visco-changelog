@@ -18,6 +18,7 @@
   <script src="changelog.js" defer></script>
 </head>
 <body id="top">
+  <a class="skip" href="#highlights">Skip to the changes</a>
   <header>
     <a href="#top" class="logo" aria-label="Visco, back to top"><img src="media/visco.svg" alt="Visco" width="128" height="50"></a>
     <nav aria-label="Changelog">
@@ -29,7 +30,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="highlights">
     <section class="hero" aria-labelledby="title">
       <div class="intro">
         <p class="kicker">Visco for Blender · What’s new</p>
@@ -58,12 +59,12 @@
         <p class="kicker">01 / Liquid picker · 1.19–1.24</p>
         <h2>45 liquids in 8 groups</h2>
         <p>The picker now shows a picture and compares how each liquid flows, sticks and holds its shape. Star favourites, save custom presets or search for an older liquid by name.</p>
-        <p><b>Milks, Creams &amp; Lotions</b> is new in 1.24. It groups ten liquids together, from Oat milk to Body Butter Melt.</p>
+        <p><b>Milks, Creams &amp; Lotions</b> is new in 1.24. Its ten liquids include Whole milk, Oat milk, Whipped cream and Pearl lotion.</p>
         <div class="previews">
-          <figure><img src="media/neon.jpg" width="192" height="192" alt="">Neon coolant</figure>
-          <figure><img src="media/pearl-paint.jpg" width="192" height="192" alt="">Magenta pearl paint</figure>
-          <figure><img src="media/whipped.jpg" width="192" height="192" alt="">Whipped cream</figure>
-          <figure><img src="media/citrus.jpg" width="192" height="192" alt="">Citrus slime</figure>
+          <figure><img src="media/neon.jpg" width="192" height="192" alt=""><figcaption>Neon coolant</figcaption></figure>
+          <figure><img src="media/pearl-paint.jpg" width="192" height="192" alt=""><figcaption>Magenta pearl paint</figcaption></figure>
+          <figure><img src="media/whipped.jpg" width="192" height="192" alt=""><figcaption>Whipped cream</figcaption></figure>
+          <figure><img src="media/citrus.jpg" width="192" height="192" alt=""><figcaption>Citrus slime</figcaption></figure>
         </div>
         <p class="note"><b>Show all</b> reveals 90 built-ins for Pour and Fill. Leak adds 11 options in <b>Plug leaks</b>.</p>
       </div>
@@ -106,7 +107,7 @@
           <i></i><i></i><i></i><i></i><i></i>
         </div>
         <div class="legend"><span>7 at 20–25% free</span><span>12 above 25%</span></div>
-        <figcaption>Each short test ran twice with controlled grid limits. The median check took <b>1.89 seconds</b> after warm-up. Longer shots can take more time.</figcaption>
+        <figcaption>Each short test ran twice with controlled grid limits. The median check took <b>1.89 seconds</b> after warm-up. Timing on longer shots or other GPUs may differ.</figcaption>
       </figure>
     </article>
 
@@ -137,7 +138,7 @@
       <details><summary><span>1.23.0</span>Procedural materials</summary>
         <p>Included in the 1.24.0 release. The original 90 liquid presets gained matching shaders, with eleven extra finishes available separately. Search with Browse Materials and adjust details like milk scattering and foam pore size without baking again.</p></details>
       <details><summary><span>1.22.0</span>Auto Resolution</summary>
-        <p>Test particle sizes in 0.01 mm steps. Press Esc to cancel. Editing mesh vertices or changing animation keys in an NLA strip invalidates the previous suggestion.</p></details>
+        <p>Visco tests particle sizes in 0.01 mm steps. After 15 seconds it starts no new trials, though a running trial can finish later. Press Esc to cancel. Editing mesh vertices or changing animation keys in an NLA strip invalidates the previous suggestion.</p></details>
       <details><summary><span>1.21.2</span>Clearer tooltips and safer sizing</summary>
         <p>Check Fit verifies the rounded particle size at your chosen quality before offering it. Flow estimates explain how much liquid leaves the nozzle. Visco stops the run if automatic memory budgeting detects no free GPU memory.</p></details>
       <details><summary><span>1.21.1</span>Status and bake controls</summary>
@@ -158,6 +159,7 @@
   <dialog aria-labelledby="image-title">
     <div><h3 id="image-title"></h3><button type="button" class="zoom" hidden>Actual size</button><button type="button" class="close" aria-label="Close image" autofocus>×</button></div>
     <div class="canvas"><img alt=""></div>
+    <p class="unavailable" role="status" hidden>The screenshot didn’t load. <a>Open the image directly</a></p>
   </dialog>
 </body>
 </html>
