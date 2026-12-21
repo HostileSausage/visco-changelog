@@ -30,17 +30,18 @@
 </section>
 <aside><b>Which should I choose?</b> Try Compact for thin sheets, wide pools or high Surface detail. Keep <b>Standard</b> for smoother scrubbing or for a render PC without Visco. That PC needs access to the saved meshes.
 <p>Compact playback can slow down on large, thin pools. Until you build the surface, Visco skips <b>Steady surface</b> and every render PC needs Visco.</p>
-<p><b>Already baked in Compact?</b> Click <b>Build Surface</b> under <b>Bake to disk</b>. Pick a frame range or the whole shot. This adds mesh files without running the simulation again. Open <b>Surface</b> and choose <b>Remove Surface</b> to free that space and keep the particles.</p></aside>
+<p><b>Already baked in Compact?</b> Click <b>Build Surface</b> under <b>Bake to disk</b>. Pick a frame range or the whole shot. This adds mesh files without running the simulation again. Open <b>Surface Look</b> (<b>Surface</b> in a narrow sidebar) and choose <b>Remove Surface</b> to free that space and keep the particles.</p></aside>
 <section id="tips">
 <div class="label">02 &nbsp; / &nbsp; Live Tooltips</div>
 <div><h2>See what changes as you drag</h2>
-<p>Look for the teal sparkle beside ten controls. In <b>Sources</b>, select an emitter and open <b>Liquid</b>. Drag <b>Surface tension</b> slowly. The drop rounds out as you move, and a flash of light follows the highlighted range. The guide stays the same size.</p>
+<p>Look for the teal sparkle beside ten controls. In <b>Sources</b>, select an emitter and open <b>Liquid</b>. Drag <b>Surface tension</b> slowly. The drop rounds out as you move, and a flash of light follows the highlighted range. The guide stays the same size as you drag.</p>
 <p class="path">Visco <i>›</i> Settings gear <i>›</i> Tooltips <i>›</i> Interactive &nbsp;·&nbsp; Theme <i>›</i> Opal</p>
 <figure class="demo"><div class="card"><video src="media/opal.mp4?v=129" muted loop playsinline preload="auto" controls aria-label="Surface tension moving from no pull to strong pull in Blender"></video></div>
 <figcaption><a href="media/opal.mp4?v=129">View full size ↗</a><button type="button" hidden>Play clip</button></figcaption></figure>
-<p><b>Try the Water setting.</b> Drag Surface tension to <b>17%</b> on the left, or type <b>0.07</b> on the right. The percentage shows how far you’ve dragged. The number on the right is the value Visco uses.</p>
-<p><b>Opening width, Gooey strands, Friction</b> and <b>Surface tension</b> give small adjustments more room. Use the right field for keyframes. The original control appears with Auto Key on, for animated, driven or read-only settings, and for values above the usual range.</p>
-<details><summary>Prefer a smaller guide or less motion?</summary><p>Under Tooltips, switch from Detailed to <b>Compact</b> to keep just the illustration, value and short explanation. Choose <b>Lightweight</b> for a still illustration.</p></details></div>
+<p><b>Try the Water setting.</b> Drag Surface tension to <b>17.0%</b> on the left, or type <b>0.07</b> on the right. The percentage shows how far you’ve dragged. The number on the right is the value Visco uses.</p>
+<p><b>Four sliders give small adjustments more room.</b> Find <b>Surface tension</b> and <b>Gooey strands</b> under Liquid › How it breaks up. Open the emitter’s <b>Stream</b> section for <b>Opening width</b>. Select an obstacle for <b>Friction</b>.</p>
+<p>Use the right field for keyframes. Visco shows the original control when Auto Key is on, when a setting is animated, driven or read-only, or when Gooey strands exceeds 1.0.</p>
+<details><summary>Prefer a smaller guide or less motion?</summary><p>Under Tooltips, switch from Detailed to <b>Compact</b> to keep just the illustration, value and short explanation. Choose <b>Lightweight</b> to keep either layout and pause the illustration. The numbers still update.</p></details></div>
 </section>
 <section id="materials"><div class="label">03 &nbsp; / &nbsp; Materials</div><div>
 <h2>Change the finish after baking</h2>
