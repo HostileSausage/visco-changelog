@@ -4,27 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visco for Blender · What's new from 1.18 to 1.27.1</title>
-<meta name="description" content="Coming from Visco 1.18? Find the new illustrated tooltips, liquid presets, materials, stream keys, Auto Resolution and Compact bakes in 1.27.1.">
+<meta name="description" content="Coming from Visco 1.18? Explore smaller Compact bakes, live tooltips, materials, Auto Resolution and liquid presets in 1.27.1.">
 <meta name="theme-color" content="#0c1019">
 <link rel="icon" href="media/visco.svg">
 <link rel="stylesheet" href="opal.css">
 </head>
 <body id="top">
 <header><a href="#top"><img src="media/visco.svg" width="102" height="40" alt="Visco"></a>
-<nav aria-label="Jump to a change"><a href="#tips">Tooltips</a><a href="#presets">Liquids</a><a href="#motion">Motion</a><a href="#bakes">Bakes</a></nav></header>
+<nav aria-label="Jump to a change"><a href="#bakes">Bakes</a><a href="#tips">Tooltips</a><a href="#materials">Materials</a><a href="#resolution">Auto Resolution</a><a href="#presets">Liquids</a></nav></header>
 <main>
-<section id="tips" class="hero">
+<section id="bakes" class="hero">
 <div><p class="eyebrow"><span aria-hidden="true">✦</span> What's new in Visco</p>
 <h1>1.18 <span>→</span> <em>1.27.1</em></h1>
-<p class="lead">You can now see what a slider does before you press Play.</p>
+<div class="label">01 &nbsp; / &nbsp; Compact bakes</div>
+<h2>Smaller bakes, more room for takes</h2>
+<p>Instead of storing a finished surface for every frame, <b>Compact</b> saves the particles. Visco uses them to draw the liquid as you play or render.</p>
+<p>In Blender’s 3D Viewport, press <kbd>N</kbd> and open <b>Visco</b>. Under <b>Bake to disk</b>, switch from Standard to <b>Compact</b> before you click <b>Bake</b>.</p>
+<p class="path">Visco <i>›</i> Bake to disk <i>›</i> Compact <i>›</i> Bake</p></div>
+<figure class="savings"><div class="eyebrow">Thin pool · Final quality</div>
+<strong><em>88.4%</em> smaller</strong>
+<div class="barlabel">Standard <b>2.53 GiB</b></div><div class="track"></div>
+<div class="barlabel">Compact <b>300.5 MiB</b></div><div class="track saved"></div>
+<figcaption>That bake took 9.6 seconds instead of 58.1. A dense pour with a million particles saved <b>23.4%</b> of its disk space. Results vary by shot.</figcaption></figure>
+</section>
+<aside><b>Which should I choose?</b> Try Compact for thin sheets, wide pools or high Surface detail. Keep <b>Standard</b> for smoother scrubbing or for a render PC without Visco. That PC needs access to the saved meshes.
+<p>Compact playback can slow down on large, thin pools. Until you build the surface, Visco skips <b>Steady surface</b> and every render PC needs Visco.</p>
+<p><b>Already baked in Compact?</b> Click <b>Build Surface</b> under <b>Bake to disk</b>. Pick a frame range or the whole shot. This adds mesh files without running the simulation again. Open <b>Surface</b> and choose <b>Remove Surface</b> to free that space and keep the particles.</p></aside>
+<section id="tips" class="hero">
+<div><div class="label">02 &nbsp; / &nbsp; Live Tooltips</div>
+<h2>See what a slider does</h2>
+
 <p>Look for the teal sparkle beside ten controls. In <b>Sources</b>, select an active emitter with <b>Speed</b> above zero. Stop the timeline, hover over <b>Randomness</b> and drag the slider. The illustration follows your setting.</p>
-<p class="path">Visco <i>›</i> Tooltips <i>›</i> Interactive &nbsp;·&nbsp; Theme <i>›</i> Opal</p></div>
+<p class="path">Visco <i>›</i> Settings gear <i>›</i> Tooltips <i>›</i> Interactive &nbsp;·&nbsp; Theme <i>›</i> Opal</p></div>
 <figure class="demo"><div class="card"><video src="media/opal.mp4" muted loop playsinline preload="auto" controls aria-label="Visco Randomness tooltip showing a stream varying along its length"></video></div>
 <figcaption>Live Tooltips · Opal theme<button type="button" hidden>Play clip</button></figcaption></figure>
 </section>
-<aside>In Blender’s 3D Viewport, press <kbd>N</kbd> and open <b>Visco</b>. You can browse before starting. The top <b>?</b> walks you through a first pour.</aside>
+<section id="materials"><div class="label">03 &nbsp; / &nbsp; Materials</div><div>
+<h2>Change the finish after baking</h2>
+<p>Choose from <b>101 materials</b> without rerunning the simulation. Try lowering <b>Roughness</b> for glossier highlights. Picking a finish pins it to the source. Choose <b>Match liquid</b> to follow the liquid preset again.</p>
+<p class="path">Sources <i>›</i> Select a source <i>›</i> Material</p></div></section>
+<section id="resolution"><div class="label">04 &nbsp; / &nbsp; Auto Resolution</div><div>
+<h2>Test the resolution before you bake</h2>
+<p><b>Auto Resolution</b> tries up to ten particle sizes at your selected quality. It suggests a size only if the test leaves at least 20% spare in both the grid and particle budgets. You decide whether to apply it.</p>
+<p class="path">Grid <i>›</i> Auto Resolution</p>
+<details><summary>How is this different from Check Fit?</summary><p><b>Check Fit</b> estimates whether your current settings will fit. Auto Resolution tests alternatives. Neither includes the extra memory needed to build the surface or render the scene.</p></details></div></section>
 <section id="presets">
-<div class="label">01 &nbsp; / &nbsp; Liquids</div>
+<div class="label">05 &nbsp; / &nbsp; Liquid presets</div>
 <div><h2>Pick a liquid by sight</h2>
 <p>The picker opens with <b>45 liquids in eight groups</b>, each with a new Cycles portrait. Click once to inspect a preset or double-click to apply it. Star a favourite to find it again.</p>
 <p class="path">Sources <i>›</i> Select an emitter <i>›</i> Liquid <i>›</i> Click the preset name</p>
@@ -35,26 +60,12 @@
 <figure><img src="media/whipped-cream.jpg" alt="White cream folding into a mound"><figcaption>Whipped cream</figcaption></figure>
 </div>
 <details><summary>Save your own preset</summary><p>Adjust the liquid first. In <b>Liquid</b>, untick <b>Simple preset list</b> if needed. Open the picker, choose <b>Save Current as My Preset…</b> and give it a name.</p></details></div></section>
-<section id="materials"><div class="label">02 &nbsp; / &nbsp; Materials</div><div>
-<h2>Change the finish after baking</h2>
-<p>Choose from <b>101 materials</b> without rerunning the simulation. Try lowering <b>Roughness</b> for glossier highlights. Picking a finish pins it to the source. Choose <b>Match liquid</b> to follow the liquid preset again.</p>
-<p class="path">Sources <i>›</i> Select a source <i>›</i> Material</p></div></section>
-<section id="motion"><div class="label">03 &nbsp; / &nbsp; Motion</div><div>
+<section id="motion"><div class="label">Also new &nbsp; / &nbsp; Motion</div><div>
 <h2>Time a pour with three clicks</h2>
 <p>Set the stream to <b>On</b>. Click the arrows beside the diamond at frames 1, 10 and 20. The first click records the state. Each later click on an unkeyed frame switches it.</p>
 <div class="timeline"><span>1 &nbsp; On</span><span>10 &nbsp; Off</span><span>20 &nbsp; On</span></div>
 <p class="path">Sources <i>›</i> Select an emitter <i>›</i> Stream</p>
-<details><summary>Why does Live sometimes play slower?</summary><p>Live now plays every frame by default. A demanding scene can run below real time. Open the arrow beside <b>Live</b> and untick <b>Play every frame in Live</b> to keep timeline sync. Bake before judging audio timing.</p></details></div></section>
-<section id="resolution"><div class="label">04 &nbsp; / &nbsp; Detail</div><div>
-<h2>Test the resolution before you bake</h2>
-<p><b>Auto Resolution</b> tries up to ten particle sizes at your selected quality. It suggests a size only if the test leaves at least 20% spare in both the grid and particle budgets. You decide whether to apply it.</p>
-<p class="path">Grid <i>›</i> Auto Resolution</p>
-<details><summary>How is this different from Check Fit?</summary><p><b>Check Fit</b> estimates whether your current settings will fit. Auto Resolution tests alternatives. Neither includes the extra memory needed to build the surface or render the scene.</p></details></div></section>
-<section id="bakes"><div class="label">05 &nbsp; / &nbsp; Bakes</div><div>
-<h2>Keep smaller bakes on disk</h2>
-<p><b>Compact</b> saves particles and rebuilds the surface during playback. Playback can be slower, and the render machine needs Visco. Choose <b>Standard</b> to save the finished surface too.</p>
-<p class="path">Bake to disk <i>›</i> Standard or Compact</p>
-<details><summary>Keep a version before changing the shot</summary><p>After baking, choose <b>Keep as Take…</b> and add a note. In <b>Takes</b>, select a saved version to read its note before clicking <b>Load Take…</b>. Replacing your current Visco keyframes is off by default.</p></details></div></section>
+<details><summary>Why does Live sometimes play slower?</summary><p>Live now plays every frame by default. A demanding scene can run below real time. Open the arrow beside <b>Live</b> and untick <b>Play every frame in Live</b> to keep timeline sync. Bake before judging audio timing.</p></details><details><summary>Keep a version before changing the shot</summary><p>After baking, choose <b>Keep as Take…</b> and add a note. In <b>Takes</b>, select a saved version to read its note before clicking <b>Load Take…</b>. Replacing your current Visco keyframes is off by default.</p></details></div></section>
 </main>
 <footer>Visco for Blender · 1.18 → 1.27.1 <a href="#top">Back to top ↑</a></footer>
 <script>
