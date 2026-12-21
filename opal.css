@@ -28,7 +28,9 @@ b{font-weight:600}
 .lead{font-size:clamp(21px,2vw,25px);color:white;line-height:1.3;letter-spacing:-.025em;max-width:31ch}
 .demo{position:relative;isolation:isolate}
 .demo:before{content:"";position:absolute;inset:5% 2% 18%;background:linear-gradient(140deg,#28e5c6,#678aff,#b173ff);filter:blur(44px);opacity:.29;z-index:-1;border-radius:50%}
-video{display:block;width:100%;aspect-ratio:424/192;object-fit:cover;border-radius:16px;background:#171d2b;box-shadow:0 0 0 1px #869cba66,0 18px 40px #05071280}
+/* The capture ends at the last line. Keep the live content and restore the card padding. */
+.card{overflow:hidden;aspect-ratio:392/192;border-radius:16px;background:#141821;box-shadow:0 0 0 1px #869cba66,0 18px 40px #05071280}
+.card video{display:block;width:108.16327%;height:auto;margin:-4.08163% 0 0 -4.336735%;clip-path:inset(10% 4.5% 0 round 8px)}
 figcaption{color:var(--soft);font-size:13px;line-height:1.35}
 .demo figcaption{display:flex;align-items:center;justify-content:space-between;margin:15px 4px 0}
 button{cursor:pointer;font:inherit;color:var(--opal);background:transparent;border:1px solid #83ebda58;border-radius:25px;padding:5px 14px}
