@@ -1,165 +1,71 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Visco for Blender · What changed from 1.18 to 1.24</title>
-  <meta name="description" content="From 1.18 to 1.24, Visco added Compact bakes, a visual liquid picker, editable materials and Auto Resolution. See measured results, Blender screenshots and notes by version.">
-  <meta name="theme-color" content="#160c31">
-  <meta property="og:title" content="Visco for Blender · 1.18 → 1.24">
-  <meta property="og:description" content="Smaller bakes, 45 default liquids, 101 materials and a way to test finer detail before you bake. See what changed in Blender.">
-  <meta property="og:image" content="https://hostilesausage.github.io/visco-changelog/media/visco-1-24.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Visco 1.18 to 1.24 highlights and the results of a Compact bake test">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="media/visco.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="neon.css">
-  <script src="changelog.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visco for Blender · What's new from 1.18 to 1.27.1</title>
+<meta name="description" content="Coming from Visco 1.18? Find the new illustrated tooltips, liquid presets, materials, stream keys, Auto Resolution and Compact bakes in 1.27.1.">
+<meta name="theme-color" content="#0c1019">
+<link rel="icon" href="media/visco.svg">
+<link rel="stylesheet" href="opal.css">
 </head>
 <body id="top">
-  <a class="skip" href="#highlights">Skip to the changes</a>
-  <header>
-    <a href="#top" class="logo" aria-label="Visco, back to top"><img src="media/visco.svg" alt="Visco" width="128" height="50"></a>
-    <nav aria-label="Changelog">
-      <a href="#presets">Presets</a>
-      <a href="#materials">Materials</a>
-      <a href="#resolution">Resolution</a>
-      <a href="#bakes">Bakes</a>
-      <a href="#notes">All versions</a>
-    </nav>
-  </header>
-
-  <main id="highlights">
-    <section class="hero" aria-labelledby="title">
-      <div class="intro">
-        <p class="kicker">Visco for Blender · What’s new</p>
-        <h1 id="title" aria-label="Visco 1.18 to 1.24">1.18
-          <svg viewBox="0 0 64 50" aria-hidden="true"><path d="M8 25H55M35 8Q43 19 56 25Q44 31 35 42" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          1.24</h1>
-        <p><b>Compact bakes</b> save disk space by storing just the particles.</p>
-        <p>The <b>new picker</b> shows 45 liquids by default. You can swap <b>materials</b> without a new bake.</p>
-        <p><b>Auto Resolution</b> tests how much detail fits your scene before you bake.</p>
-        <a class="cta" href="#notes">Notes by version <span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="panel benchmark" aria-labelledby="benchmark-title">
-        <h2 class="kicker" id="benchmark-title">Compact bake test · Thin pool at Final quality</h2>
-        <p class="stat"><strong>88.4%</strong> less disk space</p>
-        <div class="measure">Standard <b>2.53 GiB</b></div>
-        <div class="track" aria-hidden="true"><div></div></div>
-        <div class="measure">Compact <b>300.5 MiB</b></div>
-        <div class="track" aria-hidden="true"><div class="compact"></div></div>
-        <p class="timing">Bake time fell from <b>58.1 s</b> to <b>9.6 s</b>.</p>
-        <figcaption>Savings vary by scene. A dense pour with one million particles used <b>23.4% less disk space</b> in Compact mode.</figcaption>
-      </figure>
-    </section>
-
-    <article id="presets">
-      <div class="copy">
-        <p class="kicker">01 / Liquid picker · 1.19–1.24</p>
-        <h2>45 liquids in 8 groups</h2>
-        <p>The picker now shows a picture and compares how each liquid flows, sticks and holds its shape. Star favourites, save custom presets or search for an older liquid by name.</p>
-        <p><b>Milks, Creams &amp; Lotions</b> is new in 1.24. Its ten liquids include Whole milk, Oat milk, Whipped cream and Pearl lotion.</p>
-        <div class="previews">
-          <figure><img src="media/neon.jpg" width="192" height="192" alt=""><figcaption>Neon coolant</figcaption></figure>
-          <figure><img src="media/pearl-paint.jpg" width="192" height="192" alt=""><figcaption>Magenta pearl paint</figcaption></figure>
-          <figure><img src="media/whipped.jpg" width="192" height="192" alt=""><figcaption>Whipped cream</figcaption></figure>
-          <figure><img src="media/citrus.jpg" width="192" height="192" alt=""><figcaption>Citrus slime</figcaption></figure>
-        </div>
-        <p class="note"><b>Show all</b> reveals 90 built-ins for Pour and Fill. Leak adds 11 options in <b>Plug leaks</b>.</p>
-      </div>
-      <figure class="shot wide">
-        <a href="media/picker-124.png"><img src="media/picker-124.png" width="1012" height="806" loading="lazy" alt="Blender’s preset picker showing Pearl lotion, the new group and four bars comparing how the liquid behaves."></a>
-        <figcaption>Liquid preset picker</figcaption>
-      </figure>
-    </article>
-
-    <article id="materials">
-      <div class="copy">
-        <p class="kicker">02 / Materials · 1.23–1.24</p>
-        <h2>101 materials, no new bake</h2>
-        <p>You can now change how a baked liquid looks while keeping its motion. The <b>Material</b> panel works in Cycles and EEVEE.</p>
-        <p><b>Match liquid</b> follows the preset. <b>Choose material</b> keeps your chosen finish when you switch liquids. Visco also preserves finishes you’ve edited.</p>
-        <p>For example, you can make Pearl lotion look glossier by lowering <b>Roughness</b>, or adjust <b>Pearl sheen</b> to change how the highlights catch the light.</p>
-        <p class="note">Both render engines use the same controls. Lighting, reflections and shadows can look different.</p>
-      </div>
-      <figure class="shot">
-        <a href="media/material-124.png"><img src="media/material-124.png" width="374" height="435" loading="lazy" alt="Material panel with Match liquid active, Browse Materials, Tint, Roughness, Pearl sheen and Fine-tune."></a>
-        <figcaption>Material panel</figcaption>
-      </figure>
-    </article>
-
-    <article id="resolution">
-      <div class="copy">
-        <p class="kicker">03 / Auto Resolution · 1.22</p>
-        <h2>Test the detail before baking</h2>
-        <p>Smaller particles capture finer detail, but a wide splash can fill the simulation grid quickly. <b>Auto Resolution</b> tries up to ten particle sizes at your chosen quality without saving a bake.</p>
-        <p>Visco only suggests a size if the test leaves at least <b>20% free</b> in both the grid and particle budgets. You decide whether to use it.</p>
-        <p class="note"><b>Check Fit</b> still gives a quick estimate for your current settings. Neither check measures the extra resources needed to build the surface or render it.</p>
-      </div>
-      <figure class="panel grid-test">
-        <h3 class="kicker">Auto Resolution test · RTX 5090</h3>
-        <p class="stat"><strong>19 of 19</strong> test cases</p>
-        <p>All kept at least 20% of the grid free.</p>
-        <div class="dots" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i><i></i>
-        </div>
-        <div class="legend"><span>7 at 20–25% free</span><span>12 above 25%</span></div>
-        <figcaption>Each short test ran twice with controlled grid limits. The median check took <b>1.89 seconds</b> after warm-up. Timing on longer shots or other GPUs may differ.</figcaption>
-      </figure>
-    </article>
-
-    <article id="bakes">
-      <div class="copy">
-        <p class="kicker">04 / Bakes &amp; takes · 1.19–1.21</p>
-        <h2>Choose what to save</h2>
-        <p><b>Standard</b> stores particles and finished surfaces, so another computer can render the bake without Visco.</p>
-        <p><b>Compact</b> builds the surface during playback and rendering. It needs Visco on the render computer and can slow playback. <b>Build Surface</b> saves meshes for just the frames you need. Both modes support motion blur.</p>
-        <p class="note">Already have a 1.18 bake? On compatible bakes, <b>Remove Surface</b> frees the mesh space and keeps the particles.</p>
-        <h3>Comparing takes is safer</h3>
-        <p>Selecting a take now shows its notes first. <b>Load Take…</b> asks before switching, and replacing your current Visco keyframes is off by default.</p>
-      </div>
-      <figure class="shot">
-        <a href="media/top-124.png"><img src="media/top-124.png" width="400" height="535" loading="lazy" alt="Visco 1.24 sidebar with shared quality settings, Live, Flush Cache and the Standard and Compact bake choices."></a>
-        <figcaption>Visco sidebar</figcaption>
-      </figure>
-    </article>
-
-    <section id="notes" aria-labelledby="archive">
-      <p class="kicker">Release notes · Since 1.18.0</p>
-      <div class="archive-head">
-        <h2 id="archive">Changes by version</h2>
-        <button type="button" hidden>Expand all</button>
-      </div>
-      <details open><summary><span>1.24.0</span>45 default liquids and a new group</summary>
-        <p>Eleven new liquids work with Pour, Fill and Leak. Milks, Creams &amp; Lotions brings Whole milk, Oat milk, three creams and three lotions together with Body Butter Melt and Thick Hand Cream. Neon coolant and Magenta pearl paint join Thin &amp; runny. Citrus slime joins Sticky &amp; stringy.</p></details>
-      <details><summary><span>1.23.0</span>Procedural materials</summary>
-        <p>Included in the 1.24.0 release. The original 90 liquid presets gained matching shaders, with eleven extra finishes available separately. Search with Browse Materials and adjust details like milk scattering and foam pore size without baking again.</p></details>
-      <details><summary><span>1.22.0</span>Auto Resolution</summary>
-        <p>Visco tests particle sizes in 0.01 mm steps. After 15 seconds it starts no new trials, though a running trial can finish later. Press Esc to cancel. Editing mesh vertices or changing animation keys in an NLA strip invalidates the previous suggestion.</p></details>
-      <details><summary><span>1.21.2</span>Clearer tooltips and safer sizing</summary>
-        <p>Check Fit verifies the rounded particle size at your chosen quality before offering it. Flow estimates explain how much liquid leaves the nozzle. Visco stops the run if automatic memory budgeting detects no free GPU memory.</p></details>
-      <details><summary><span>1.21.1</span>Status and bake controls</summary>
-        <p>Live status and the bake folder are back at the top. Live and Bake share one quality selector. Motion blur is visible for both bake formats, and a warning explains when Compact prevents Steady surface.</p></details>
-      <details><summary><span>1.21.0</span>Preset previews and cleaner switching</summary>
-        <p>The picker grouped 33 default liquids by behaviour and kept older choices available through search. Each visible preset sets its own Gooey strands value, so switching from Goo pull to Water clears the strands.</p></details>
-      <details><summary><span>1.20.0</span>A reorganised sidebar and safer takes</summary>
-        <p>Emitter controls fold into five groups. Narrow panels stack the bake choices. Selecting a take shows its note before you decide to load it. The picker lets you click once to preview or double-click to use a preset.</p></details>
-      <details><summary><span>1.19.1</span>Faster surface display</summary>
-        <p>In a 110,000-vertex test, passing the surface to Blender took 31 ms, down from 88 ms. Compact playback improved near moving obstacles. Building one frame range now preserves surfaces outside it.</p></details>
-      <details><summary><span>1.19.0</span>Compact bakes and custom presets</summary>
-        <p>Choose Standard or Compact, save your own liquids and attach notes to takes. Build Surface and Remove Surface let you change what stays on disk. Box, Fill and Drain helpers stay wireframes in rendered view.</p></details>
-      <details><summary><span>1.18.1</span>Safer scene copies</summary>
-        <p>Copy Settings keeps each scene’s liquid separate. Renaming a copied scene no longer lets it take over the original bake folder. The reach graph stays clear of viewport controls.</p></details>
-    </section>
-  </main>
-  <footer>Visco for Blender · 1.18.0 → 1.24.0 <a href="#top">Back to top ↑</a></footer>
-  <dialog aria-labelledby="image-title">
-    <div><h3 id="image-title"></h3><button type="button" class="zoom" hidden>Actual size</button><button type="button" class="close" aria-label="Close image" autofocus>×</button></div>
-    <div class="canvas"><img alt=""></div>
-    <p class="unavailable" role="status" hidden>The screenshot didn’t load. <a>Open the image directly</a></p>
-  </dialog>
-</body>
-</html>
+<header><a href="#top"><img src="media/visco.svg" width="102" height="40" alt="Visco"></a>
+<nav aria-label="Jump to a change"><a href="#tips">Tooltips</a><a href="#presets">Liquids</a><a href="#motion">Motion</a><a href="#bakes">Bakes</a></nav></header>
+<main>
+<section id="tips" class="hero">
+<div><p class="eyebrow"><span aria-hidden="true">✦</span> What's new in Visco</p>
+<h1>1.18 <span>→</span> <em>1.27.1</em></h1>
+<p class="lead">You can now see what a slider does before you press Play.</p>
+<p>Look for the teal sparkle beside ten controls. In <b>Sources</b>, select an active emitter with <b>Speed</b> above zero. Stop the timeline, hover over <b>Randomness</b> and drag the slider. The illustration follows your setting.</p>
+<p class="path">Visco <i>›</i> Tooltips <i>›</i> Interactive &nbsp;·&nbsp; Theme <i>›</i> Opal</p></div>
+<figure class="demo"><video src="media/opal.mp4" muted loop playsinline preload="auto" controls aria-label="Visco Randomness tooltip showing a stream varying along its length"></video>
+<figcaption>Live Tooltips · Opal theme<button type="button" hidden>Play clip</button></figcaption></figure>
+</section>
+<aside>In Blender’s 3D Viewport, press <kbd>N</kbd> and open <b>Visco</b>. You can browse before starting. The top <b>?</b> walks you through a first pour.</aside>
+<section id="presets">
+<div class="label">01 &nbsp; / &nbsp; Liquids</div>
+<div><h2>Pick a liquid by sight</h2>
+<p>The picker opens with <b>45 liquids in eight groups</b>, each with a new Cycles portrait. Click once to inspect a preset or double-click to apply it. Star a favourite to find it again.</p>
+<p class="path">Sources <i>›</i> Select an emitter <i>›</i> Liquid <i>›</i> Click the preset name</p>
+<div class="portraits">
+<figure><img src="media/neon-coolant.jpg" alt="Blue liquid pouring onto a plate"><figcaption>Neon coolant</figcaption></figure>
+<figure><img src="media/magenta-pearl-paint.jpg" alt="A glossy pink pour"><figcaption>Magenta pearl paint</figcaption></figure>
+<figure><img src="media/citrus-slime.jpg" alt="A bright green strand"><figcaption>Citrus slime</figcaption></figure>
+<figure><img src="media/whipped-cream.jpg" alt="White cream folding into a mound"><figcaption>Whipped cream</figcaption></figure>
+</div>
+<details><summary>Save your own preset</summary><p>Adjust the liquid first. In <b>Liquid</b>, untick <b>Simple preset list</b> if needed. Open the picker, choose <b>Save Current as My Preset…</b> and give it a name.</p></details></div></section>
+<section id="materials"><div class="label">02 &nbsp; / &nbsp; Materials</div><div>
+<h2>Change the finish after baking</h2>
+<p>Choose from <b>101 materials</b> without rerunning the simulation. Try lowering <b>Roughness</b> for glossier highlights. Picking a finish pins it to the source. Choose <b>Match liquid</b> to follow the liquid preset again.</p>
+<p class="path">Sources <i>›</i> Select a source <i>›</i> Material</p></div></section>
+<section id="motion"><div class="label">03 &nbsp; / &nbsp; Motion</div><div>
+<h2>Time a pour with three clicks</h2>
+<p>Set the stream to <b>On</b>. Click the arrows beside the diamond at frames 1, 10 and 20. The first click records the state. Each later click on an unkeyed frame switches it.</p>
+<div class="timeline"><span>1 &nbsp; On</span><span>10 &nbsp; Off</span><span>20 &nbsp; On</span></div>
+<p class="path">Sources <i>›</i> Select an emitter <i>›</i> Stream</p>
+<details><summary>Why does Live sometimes play slower?</summary><p>Live now plays every frame by default. A demanding scene can run below real time. Open the arrow beside <b>Live</b> and untick <b>Play every frame in Live</b> to keep timeline sync. Bake before judging audio timing.</p></details></div></section>
+<section id="resolution"><div class="label">04 &nbsp; / &nbsp; Detail</div><div>
+<h2>Test the resolution before you bake</h2>
+<p><b>Auto Resolution</b> tries up to ten particle sizes at your selected quality. It suggests a size only if the test leaves at least 20% spare in both the grid and particle budgets. You decide whether to apply it.</p>
+<p class="path">Grid <i>›</i> Auto Resolution</p>
+<details><summary>How is this different from Check Fit?</summary><p><b>Check Fit</b> estimates whether your current settings will fit. Auto Resolution tests alternatives. Neither includes the extra memory needed to build the surface or render the scene.</p></details></div></section>
+<section id="bakes"><div class="label">05 &nbsp; / &nbsp; Bakes</div><div>
+<h2>Keep smaller bakes on disk</h2>
+<p><b>Compact</b> saves particles and rebuilds the surface during playback. Playback can be slower, and the render machine needs Visco. Choose <b>Standard</b> to save the finished surface too.</p>
+<p class="path">Bake to disk <i>›</i> Standard or Compact</p>
+<details><summary>Keep a version before changing the shot</summary><p>After baking, choose <b>Keep as Take…</b> and add a note. In <b>Takes</b>, select a saved version to read its note before clicking <b>Load Take…</b>. Replacing your current Visco keyframes is off by default.</p></details></div></section>
+</main>
+<footer>Visco for Blender · 1.18 → 1.27.1 <a href="#top">Back to top ↑</a></footer>
+<script>
+const demo=document.querySelector('video')
+const button=document.querySelector('button')
+demo.controls=false
+button.hidden=false
+const play=()=>demo.play().catch(()=>{demo.controls=true;button.hidden=true})
+button.onclick=()=>demo.paused?play():demo.pause()
+demo.onplay=()=>button.textContent='Pause clip'
+demo.onpause=()=>button.textContent='Play clip'
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) play()
+</script>
+</body></html>
